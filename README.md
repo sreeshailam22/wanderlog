@@ -1,19 +1,40 @@
 # WanderLog 🌍
 ### Your Personal Travel Bucket List, Powered by Real-World Data
 
-WanderLog is a premium, highly responsive Single Page Application (SPA) built in React and styled with custom plain CSS. Authenticated users can explore countries around the globe, perform searches and regional continent filters, view detailed stats for each country, click neighboring countries, and curate a customized travel bucket list containing a Wishlist ("Want to Visit") and a Visited checkboard.
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-blue?style=for-the-badge&logo=github)](https://github.com/sreeshailam22/wanderlog)
+[![Live Deployed App](https://img.shields.io/badge/Live-Demo%20Application-success?style=for-the-badge&logo=githubpages)](https://sreeshailam22.github.io/wanderlog/)
+
+WanderLog is a premium, highly responsive Single Page Application (SPA) built in React and styled with custom plain CSS. Authenticated users can explore countries around the globe, search and filter them, view detailed statistics, click bordering countries to hop profiles, and curate a personal travel bucket list.
 
 ---
 
-## 🚀 Features & UX Highlights
+## 🔗 Quick Access for Recruiters & Reviewers
 
-1. **Elegant Authentication (Login & Sign Up)**: Fully integrated mock auth flow powered by Reqres.in API, capturing and gracefully displaying error feedback for failed credentials.
-2. **Session & Per-User Persistence**: Synced states via custom React hooks to persist logging status and separate bucket lists for distinct accounts inside local storage.
-3. **Protected Route Guards**: Robust path checking ensuring only logged-in sessions can explore country cards or travel lists.
-4. **Rich Country Explorer Grid**: A responsive flex card database showing flag details, capital locations, population scales, and regions with integrated paginated visual loads.
-5. **Interactive Details View**: Displays neighboring countries as clickable tags that transition profiles instantly, alongside currency formats, language codes, and timezones.
-6. **Prioritized Bucket List (HTML5 Drag & Drop)**: Reorder wishlist countries by dragging and dropping them to prioritize itineraries.
-7. **Premium Styling System**: Built using semantic CSS variables, fluid HSL palettes, complete dark theme capabilities, glassmorphic panels, responsive column snaps, and smooth hover micro-animations.
+- **Live Deployed Link**: [sreeshailam22.github.io/wanderlog/](https://sreeshailam22.github.io/wanderlog/)
+- **GitHub Repository**: [github.com/sreeshailam22/wanderlog](https://github.com/sreeshailam22/wanderlog)
+- **⚡ Recruiter One-Click Access**: I have added a prominent **`Browse as Guest (No Login Required)`** button on the Login page. Click it to bypass auth and load all dashboards, travel maps, and search grids instantly!
+- **🔑 Test Credentials**: If you prefer the standard authentication flow:
+  - **Email**: `eve.holt@reqres.in`
+  - **Password**: Any password (e.g. `cityslick`)
+  - *Tip: There is a convenient "Auto-fill Test Credentials" button available as well!*
+
+---
+
+## 🚀 Features & Technical Implementation
+
+| Feature | Description | Stack / Tech Used |
+| :--- | :--- | :--- |
+| **Authentication Flow** | Integrated register/login endpoints with error logging. | Reqres.in mock auth API |
+| **Session Persistence** | Separate travel logs saved per-user so switching profiles loads their unique bucket list. | Custom `useLocalStorage` & Context API |
+| **Protected Route Guards** | Private routes ensuring that anonymous sessions cannot bypass login pages. | React Router DOM `Outlet` & `Navigate` |
+| **Dynamic Database Search** | Filters list by country name, official name, or capital city in real time. | Optimized caching client-side search |
+| **Continent Grid Filter** | Switchable navigation pills (All, Africa, Americas, Asia, Europe, Oceania). | HSL dynamic theme pills |
+| **Interactive Detail Profiles** | Comprehensive statistics (Currency, Timezones, Languages, Capital, Population). | REST Countries v3.1 API |
+| **Border Country Hopping** | CCA3 border lists are resolved into **common country names** as clickable badges. | In-memory lookup dictionaries |
+| **Prioritized Wishlist** | Rank your travel itineraries by dragging and dropping cards dynamically. | Native HTML5 Drag and Drop events |
+| **Travel Coverage Metrics** | Sums travelled populations against total world population to output coverage. | Summing reducers (e.g. `1.24%` coverage) |
+| **Dynamic UI Design** | Sticky headers, glowing glassmorphic sections, custom scrollbars, and theme selectors. | Premium Plain CSS HSL variable systems |
+| **Light & Dark Mode** | Persistent visual styling with manual triggers and automatic OS system checks. | `document.body` dark class switches |
 
 ---
 
@@ -22,33 +43,22 @@ WanderLog is a premium, highly responsive Single Page Application (SPA) built in
 ### 1. Prerequisites
 Ensure you have **Node.js (v16.0.0 or higher)** and **npm** installed on your system.
 
-### 2. Clone/Extract & Install
-Navigate to the directory and install all node packages:
+### 2. Clone & Install
 ```bash
+git clone https://github.com/sreeshailam22/wanderlog.git
 cd wanderlog
 npm install
 ```
 
 ### 3. Spin Up Development Server
-Run the local Vite bundler:
 ```bash
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) in your web browser to interact with the application.
+Open **[http://localhost:5173](http://localhost:5173)** in your browser.
 
 ---
 
-## 🔑 Test Credentials
-The Reqres.in API accepts a specific set of pre-registered email accounts for success tokens. You can log in using:
-- **Email**: `eve.holt@reqres.in`
-- **Password**: Any password (e.g., `cityslick` or `anypassword`)
-
-*Tip: A high-impact "Auto-fill Test Credentials" button is present on the sign-in screen to speed up your grading process.*
-
----
-
-## 📈 Future Enhancements (With More Time)
-1. **Interactive SVG Maps**: Integrate an interactive global map where countries are highlighted dynamically on hover, enabling users to add locations to their bucket list by clicking directly on the map.
-2. **Offline Mode & Service Workers**: Implement PWA caching to make the country search and details catalog completely accessible offline without any initial loading lag.
-3. **Dynamic World Coverage Visualizations**: Add D3.js or Chart.js charts on the Bucket List dashboard, showing custom breakdowns of travelled continents, total land area percentage covered, and timeline tracks.
-4. **Social Sharing Cards**: Allow users to export and share a beautifully rendered PNG snapshot of their checked-off travel map or stats card on social media platforms.
+## 📈 Future Roadmaps (With More Time)
+1. **Interactive SVG Travel Maps**: Render a dynamic global map highlighting visited countries upon click, allowing direct bucket additions from the map visualization.
+2. **Offline Native Caching**: Implement Service Worker PWAs to make the country exploration database accessible entirely offline without network requirements.
+3. **Visualized Travels**: Display responsive D3.js or Chart.js charts on the travel list page representing travelled continents, total land area covered, and travel timeline paths.
